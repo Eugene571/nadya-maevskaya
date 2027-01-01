@@ -6,7 +6,7 @@
      Оригинальная ссылка продукта с фиксированной суммой 1 990 ₽
      (редиректит на брендированную страницу nadyamaevskaya.payform.ru). */
   var PAY_LINKS = {
-    otnosheniya: 'https://payform.ru/frdlViG/'
+    otnosheniya: 'https://payform.ru/hudlWCr/'
   };
 
   // Подставляем платёжные ссылки во все кнопки с data-pay
