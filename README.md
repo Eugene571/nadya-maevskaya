@@ -8,8 +8,8 @@
 | Что | Адрес |
 |---|---|
 | Репозиторий | https://github.com/Eugene571/nadya-maevskaya |
-| Сайт (сейчас) | https://eugene571.github.io/nadya-maevskaya/products/otnosheniya/ |
-| Сайт (цель) | https://nadyamaevskaya.ru — домен куплен, ждёт расхождения DNS (см. «Домен») |
+| Сайт | https://nadyamaevskaya.ru/products/otnosheniya/ (HTTPS включён) |
+| Старый адрес | `github.io/…` — теперь редиректит на домен |
 | Оплата | https://payform.ru/frdlViG/ → брендированная https://nadyamaevskaya.payform.ru |
 
 ## Публикация (GitHub Pages)
@@ -87,6 +87,8 @@ nadya-maevskaya/
 
 - Домен `nadyamaevskaya.ru` куплен на reg.ru, идентификация администратора
   через Госуслуги пройдена.
+- ✅ **Домен подключён:** DNS ✓, `CNAME` в репозитории ✓, сертификат Let's Encrypt
+  выпущен для `nadyamaevskaya.ru` и `www` (до 2027-04-01), Enforce HTTPS включён.
 - DNS-записи уже настроены правильно:
   - `A @ → 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153` (GitHub Pages)
   - `CNAME www → eugene571.github.io`
@@ -94,15 +96,14 @@ nadya-maevskaya/
 - Зона делегируется только после идентификации (до 3 рабочих дней с момента покупки).
 - Проверка DNS: `https://dns.google/resolve?name=nadyamaevskaya.ru&type=A` (Status 0 + IP GitHub = готово).
 
-**Когда DNS увидит GitHub-адреса, домен подключается так:**
+**Как домен подключался (справочно):**
 
 1. Добавить в корень репозитория файл `CNAME` (одна строка: `nadyamaevskaya.ru`) и запушить.
 2. Прописать домен в Pages: Settings → Pages → Custom domain
    (или `gh api repos/Eugene571/nadya-maevskaya/pages -X PUT -f cname=nadyamaevskaya.ru …`).
 3. Дождаться верификации домена → включить **Enforce HTTPS**.
-4. Обновить `og:image` в `products/otnosheniya/index.html` на абсолютный адрес
-   (`https://nadyamaevskaya.ru/products/otnosheniya/img/01-couple-restaurant.jpg`) —
-   чтобы красиво работали превью в Telegram и соцсетях.
+4. ✅ `og:image` обновлён на абсолютный адрес — превью в Telegram и соцсетях
+   работает по домену.
 
 ⚠️ **Порядок важен:** не пушить `CNAME` до того, как DNS начнёт отвечать —
 иначе `github.io` начнёт редиректить на ещё не работающий домен и сайт станет недоступен.
@@ -112,8 +113,7 @@ nadya-maevskaya/
 1. **Главная страница-каталог `index.html`** — представление Нади + список продуктов
    со ссылками на `products/<slug>/` (закроет 404 в корне).
 2. **Страница «Спасибо»** после оплаты + прописать её как «URL после оплаты» в Продамусе.
-3. **og:image** с абсолютным адресом — после подключения домена.
-4. Новые продукты — по рецепту выше.
+3. Новые продукты — по рецепту выше.
 
 ## История решений (почему так)
 
