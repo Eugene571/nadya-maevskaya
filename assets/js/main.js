@@ -1,6 +1,23 @@
 /* Плавные появления и состояние шапки */
 
 (function () {
+
+  /* Платёжные ссылки (Продамус). Пока пусто — кнопки покупки ведут в Telegram.
+     Когда появится ссылка оплаты, вписать её в кавычки, например:
+     otnosheniya: 'https://pay.prodamus.ru/xxxxx'                      */
+  var PAY_LINKS = {
+    otnosheniya: ''
+  };
+
+  // Подставляем платёжные ссылки во все кнопки с data-pay
+  document.querySelectorAll('[data-pay]').forEach(function (a) {
+    var link = PAY_LINKS[a.getAttribute('data-pay')];
+    if (link) {
+      a.setAttribute('href', link);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    }
+  });
   var header = document.querySelector('.site-head');
 
   function onScroll() {
